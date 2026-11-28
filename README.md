@@ -58,6 +58,23 @@ python bench/score.py results.jsonl
 Output: per-family hit counts, family accuracy, bucket accuracy, false positives,
 and p50 / p95 of relative error on amplitude, period and phase.
 
+## Baseline 0
+
+`bench/baseline0.py` is a deliberately naive recogniser — one heuristic per
+family, no learning — so the harness has something to score. **The family is
+given to it**; it only estimates parameters. On the default corpus (3 seeds × 9
+families × 4 images = 108):
+
+| | bucket hit | family | false positives | amp err (p50) | period err (p50) | phase err (p50) |
+|---|---|---|---|---|---|---|
+| baseline 0 | **20 / 108** | given | 88 | 1.3% | 6.7% | 16.1% |
+
+The failure is concentrated exactly where it should be: amplitude and period
+estimates are close, but a 16.1% phase error is ~16× the 0.010 budget, so the
+bucket test rejects most sine images. This is the line any real recogniser has
+to beat by more than noise — and it shows the phase axis is the one that decides
+the score, not amplitude.
+
 ## Reference numbers
 
 Measured on a 24-image probe set (`12 sine-x` + `12 sine-y`, `amp ∈ {40,56}`,
