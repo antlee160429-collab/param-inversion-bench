@@ -1,0 +1,58 @@
+{
+ "8": {
+  "const.c": 0.0,
+  "grad.lo": 0.0,
+  "grad.hi": 0.0,
+  "checker.size": 0.0,
+  "stripes.on": 0.0,
+  "radial.rmax": 0.562468,
+  "sine.amp": 0.224673,
+  "sine.period": 0.370591
+ },
+ "16": {
+  "const.c": 0.0,
+  "grad.lo": 0.0,
+  "grad.hi": 0.0,
+  "checker.size": 0.0,
+  "stripes.on": 0.0,
+  "radial.rmax": 0.880282,
+  "sine.amp": 0.065939,
+  "sine.period": 0.370596
+ },
+ "24": {
+  "const.c": 0.0,
+  "grad.lo": 0.0,
+  "grad.hi": 0.0,
+  "checker.size": 0.0,
+  "stripes.on": 0.0,
+  "radial.rmax": 0.881935,
+  "sine.amp": 0.066299,
+  "sine.period": 0.37059
+ },
+ "sub": {
+  "8": {
+   "lo": 7.306815,
+   "hi": 247.591622,
+   "err": [
+    0.006815,
+    0.008378
+   ]
+  },
+  "16": {
+   "lo": 7.300028,
+   "hi": 247.59999,
+   "err": [
+    2.8e-05,
+    1e-05
+   ]
+  },
+  "24": {
+   "lo": 7.3,
+   "hi": 247.6,
+   "err": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

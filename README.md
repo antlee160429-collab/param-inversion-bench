@@ -94,6 +94,45 @@ gradient `lo/hi ≤ 1.0` on top of the bucket test — reaches 108/108.
 Numbers are from one recogniser; they are here as a calibration point, not as a
 claim about the method.
 
+
+## Bit depth (v2)
+
+The conventions above are 8-bit and bucket-everything-by-`Q=16`. A bit-depth
+study showed that one fixed `Q` cannot serve all nine families once the
+acquisition depth is allowed to vary, so a second, additive convention ships
+alongside:
+
+- the bucket width is the **quantisation step**, not a constant;
+- the tolerance is **per family class** (exact / fit / structure);
+- the corpus can be rendered at **8, 16 or 24 bits** by truncation.
+
+```python
+from bitdepth import render, q_gray
+img16 = render(spec, 16)      # uint16, floor at 65535
+```
+
+| class | families | 8 -> 16 bits | 16 -> 24 bits |
+|---|---|---|---|
+| exact | `const`, integer `grad`, `checker.size`, `stripes.on` | no change (0.0000) | no change |
+| fit | `grad.lo/hi` at sub-quantum truth, `sine.amp` | error halves per bit | saturates |
+| structure | `radial.rmax`, `sine.period` | no change | no change |
+
+Measured extremes at 108 images per depth, in 8-bit gray levels: `sine.amp`
+0.2247 → 0.0659 → 0.0663; `radial.rmax` 0.5625 → 0.8803 → 0.8819; a ramp whose
+truth is `lo = 7.3` reads 7.3068 at 8 bits, 7.30003 at 16. "More bits, more
+precision" is true only for the fit class — 16 bits is the saturation point.
+
+Details, including the int64 overflow that silently corrupts scoring at 24
+bits, are in [`docs/bit-depth.md`](docs/bit-depth.md); reproduce everything with
+
+```bash
+python bench/highbit_probe.py            # 108 images x 3 depths
+python bench/highbit_probe.py --subset 1 # one seed
+```
+
+The old `jia` / `yi-A` conventions are unchanged and still what `score.py` uses
+by default; nothing here overrides them.
+
 ## What this repo does *not* contain
 
 No recogniser, no training weights, no image corpus. Generating the corpus from
