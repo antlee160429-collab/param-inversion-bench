@@ -118,3 +118,7 @@ The zero-error rows are a property of *exact-replay* on a truth that sits on
 grid; they are not evidence that the estimator is clever. `radial` at 0.88 gray
 levels is a warning, not a badge: no extra bit will move it, and it is further
 from its quantum at 24 bits than the fit families are at 16.
+
+---
+
+*Sign-off: 知 & 珩 定版 — 2026-12-07.*

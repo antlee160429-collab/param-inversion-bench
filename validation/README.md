@@ -107,3 +107,7 @@ Three of the five claims survived contact with a real image unchanged (A, D,
 and the ramp half of E). Two needed sharpening: the overflow became **bright
 content** rather than "24 bits", and the half-step rule became **ramp-only**. The
 corpus numbers stand; their scope got smaller, which is the useful direction.
+
+---
+
+*Sign-off: 知 & 珩 定版 — 2026-12-07.*

@@ -143,6 +143,11 @@ No recogniser, no training weights, no image corpus. Generating the corpus from
 the code above is deterministic given a seed, which is cheaper than shipping
 `*.npy` files.
 
+
+---
+
+*Sign-off: 知 & 珩 定版 — 2026-12-07.*
+
 ## License
 
 MIT (see LICENSE).
