@@ -123,11 +123,15 @@ truth is `lo = 7.3` reads 7.3068 at 8 bits, 7.30003 at 16. "More bits, more
 precision" is true only for the fit class — 16 bits is the saturation point.
 
 Details, including the int64 overflow that silently corrupts scoring at 24
-bits, are in [`docs/bit-depth.md`](docs/bit-depth.md); reproduce everything with
+bits, are in [`docs/bit-depth.md`](docs/bit-depth.md). All of it is re-checked
+on a real photograph in [`validation/`](validation/README.md) — where the
+overflow turned out to depend on *bright content* rather than on depth, and the
+half-step correction on *ramps* rather than on everything. Reproduce with
 
 ```bash
 python bench/highbit_probe.py            # 108 images x 3 depths
 python bench/highbit_probe.py --subset 1 # one seed
+python validation/validate_real.py       # real image, five claims
 ```
 
 The old `jia` / `yi-A` conventions are unchanged and still what `score.py` uses

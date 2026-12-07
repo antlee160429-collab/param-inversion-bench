@@ -71,20 +71,46 @@ rescales the image wrongly. Mixing the two directions is the fastest way to
 produce numbers that look plausible and are wrong.
 
 **2. Integer width.** Sums of squares are the usual scoring shortcut, and they
-overflow quietly:
+overflow quietly. The ceiling is per *sample*, not per depth:
 
 ```
-Σ g²  = 65536 · (2**b - 1)²
-      = 4.3e9   at 8 bits    (fine)
-      = 2.8e14  at 16 bits   (fine)
-      = 1.84e19 at 24 bits   (int64 stops at 9.22e18)
+sqrt((2^63-1)/65536) = 1.186e7 = 70.71 % of the 24-bit full scale
+
+Σ g² = 65536 · mean(g)²      ->  wraps once the mean level passes ~0.71·W
 ```
 
-At 24 bits the algebraic score wraps. The symptom is memorable: **the model
+With the corpus (which straddles mid-gray) 24 bits wraps; a mid-gray photograph
+does **not** — `validation/` measures 5.04e18 as shot and 1.06e19 at ×1.5
+exposure. **The trigger is bright content, not "24 bits".**
+
+When it does wrap, the algebraic score silently returns a wrong number. The symptom is memorable: **the model
 reproduces the image exactly (SSE = 0, zero mismatched pixels) and the score
 comes out at −3 dB.** Either compute `Σ(g-p)²` directly in float64, or drop
 the closed-form score at high depth. Do not trust a bit-depth table that has a
 negative PSNR in it.
+
+## The half-step bias is ramp-only
+
+The familiar correction "+0.5 gray level" comes from a ramp: its phases sweep
+the unit interval, so the truncation bias averages to −0.5 **quanta** at every
+depth. On a single flat value there is no sweep — the bias is that value's own
+phase, and measured in gray levels it shrinks as `1/SF`:
+
+| content | 8-bit | 16-bit | 24-bit |
+|---|---:|---:|---:|
+| ramp, in quanta | −0.501 | −0.498 | −0.502 |
+| flat 128.37, in gray levels | −0.370 | −0.000350 | −0.000006 |
+
+A correction borrowed from a ramp and applied to flat content keeps the right
+sign and gets the size wrong by 128× at 16 bits.
+
+## Checked on a real photograph
+
+`validation/validate_real.py` re-tests these claims on a 256×256 crop of a
+public-domain photograph, and reports what changed: the overflow became
+content-dependent, the half-step became ramp-only, the 0.0000 rows were
+confirmed to be corpus-only (a photograph is never on an integer grid).
+See `validation/README.md`.
 
 ## What this does *not* claim
 

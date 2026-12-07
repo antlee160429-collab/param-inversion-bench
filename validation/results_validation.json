@@ -1,0 +1,63 @@
+{
+ "A_lossless_promote": {
+  "diff": {
+   "const": "0.0",
+   "grad-x": "both None (same)",
+   "grad-y": "both None (same)",
+   "checker": "0.0",
+   "stripes-x": "0.0",
+   "stripes-y": "0.0",
+   "radial": "0.0",
+   "sine-x": "0.0",
+   "sine-y": "0.0"
+  },
+  "pass": true
+ },
+ "B_overflow_brightness": {
+  "int64_max": 9223372036854775807,
+  "per_sample_ceiling": 11863283.203031445,
+  "fraction_of_full_scale": 0.7071068233333986,
+  "cases": {
+   "as shot (mean 124)": {
+    "sum_sq": 5.041072289040075e+18,
+    "overflow": false,
+    "wrapped_int64": 5041072289040074752
+   },
+   "+15% exposure (mean 143)": {
+    "sum_sq": 6.637229672751755e+18,
+    "overflow": false,
+    "wrapped_int64": 6637229672751755264
+   },
+   "x1.5 exposure (mean 182)": {
+    "sum_sq": 1.0634042247171105e+19,
+    "overflow": true,
+    "wrapped_int64": -7812701826538446848
+   }
+  }
+ },
+ "C_no_exact_on_real": {
+  "lo": 122.1174,
+  "hi": 127.3901,
+  "exact": false,
+  "projection_span": 44.01
+ },
+ "D_sub_quantum": {
+  "alpha": 0.37,
+  "seen_8bit": 0.0,
+  "seen_16bit": 0.36965,
+  "err_8bit": 0.37,
+  "err_16bit": 0.00035
+ },
+ "E_floor_bias": {
+  "ramp_quanta": {
+   "8": -0.501,
+   "16": -0.498,
+   "24": -0.502
+  },
+  "flat_gray_levels": {
+   "8": -0.37,
+   "16": -0.00035,
+   "24": -6e-06
+  }
+ }
+}
